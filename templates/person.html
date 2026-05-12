@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCUMENT html>
+<Html>
+    <head> 
+ <link rel="stylesheet"  href="{% static 'css/index.css' %}">
+    </head>
+   
+    <body>
+        <img src="{% static 'images/printable-chess-board.jpg' %}" style="width:100px"> 
+        <h1 class="header"> Person Page</h1>
+        <h2> {{person.name}} </h2>
+        <h2> {{person.course}} </h2>
+        {% if person.age >=  18 %}
+        <h2> {{person.age}} </h2>
+        {% else %}
+            <h3 style="color: red"> you age is not enough</h3>
+        {% endif %}
+        {% for con in person.contact %}
+        <h2> {{con}} </h2>
+        {% endfor %}
+    </body>
+</Html>
